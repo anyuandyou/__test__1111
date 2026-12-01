@@ -1,3 +1,15 @@
+## 建立日期
+
+2026-11-25
+
+## 重點摘要
+
+- 區分語法錯誤（SyntaxError）與執行時期例外（Exception），並精準捕捉特定例外而非裸寫 `except:`。
+- 掌握 `try...except...else...finally` 四段式流程控制，善用 `raise`、自訂例外類別與例外鏈設計清晰的錯誤處理。
+- 遵循 Pythonic 的 EAFP 設計哲學，並結合 `unittest` 驗證例外行為以確保程式品質。
+
+---
+
 # Python `try...except` 例外處理課程講義：由淺至深完全攻略
 
 > 本講義為 `2026_11_25` 課堂教材，帶你從最基礎的錯誤觀念出發，循序漸進掌握 `try...except...else...finally`、`raise` 主動拋錯、自訂例外類別、Pythonic 設計哲學，以及如何用 `unittest` 驗證例外行為。
