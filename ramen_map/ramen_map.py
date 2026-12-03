@@ -99,7 +99,7 @@ st.markdown(
         color: #11173B !important;
         border: 1px solid #C36924;
         border-radius: 6px;
-        padding: 2px 6px;
+        padding: 1px 5px;
         font-weight: 700;
     }
 
@@ -121,23 +121,28 @@ st.markdown(
         border: 1.5px solid #11173B !important;
         border-radius: 10px;
     }
-    /* 手機版：縮小標籤（inline code）並避免卡片內欄位被裁切 */
+    
     @media (max-width: 768px) {
-        div[data-testid="stVerticalBlockBorderWrapper"] code {
-            font-size: 11px !important;
-            padding: 1px 5px !important;
+        /* 鎖定卡片標題 (st.subheader = h3) 裡的評分、免費加麵、宵夜營業標籤 */
+        div[data-testid="stVerticalBlockBorderWrapper"] h3 code {
+            font-size: 11px !important;      /* ← 改這裡調整標籤字體大小 */
+            padding: 1px 5px !important;        /* ← 改這裡調整標籤內距 */
             line-height: 1.2 !important;
             white-space: nowrap !important;
+            vertical-align: middle;
         }
 
-        /* 若卡片內有並排欄位（st.columns），防止窄螢幕內容被切邊 */
+        /* 讓卡片標題 (h3) 在窄螢幕允許標籤自然換行、不被右邊 c2 欄位擠切 */
+        div[data-testid="stVerticalBlockBorderWrapper"] h3 {
+            line-height: 1.5 !important;
+            word-break: break-word;
+        }
         div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHorizontalBlock"] {
             flex-wrap: wrap !important;
-            gap: 6px !important;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="column"] {
             min-width: 0 !important;
-            flex: 1 1 auto !important;
+            width: 100% !important;
         }
     }
     </style>
