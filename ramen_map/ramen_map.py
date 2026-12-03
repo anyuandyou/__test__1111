@@ -121,28 +121,40 @@ st.markdown(
         border: 1.5px solid #11173B !important;
         border-radius: 10px;
     }
-    
+
     @media (max-width: 768px) {
-        /* 鎖定卡片標題 (st.subheader = h3) 裡的評分、免費加麵、宵夜營業標籤 */
-        div[data-testid="stVerticalBlockBorderWrapper"] h3 code {
-            font-size: 11px !important;      /* ← 改這裡調整標籤字體大小 */
-            padding: 1px 5px !important;        /* ← 改這裡調整標籤內距 */
-            line-height: 1.2 !important;
-            white-space: nowrap !important;
-            vertical-align: middle;
+        /* 縮小卡片標題 (h3) 內所有行內標籤，並允許換行、不被外層裁切 */
+        div[data-testid="stVerticalBlockBorderWrapper"] h3,
+        div[data-testid="stVerticalBlockBorderWrapper"] h3 * {
+            overflow: visible !important;
+            max-width: 100% !important;
         }
 
-        /* 讓卡片標題 (h3) 在窄螢幕允許標籤自然換行、不被右邊 c2 欄位擠切 */
-        div[data-testid="stVerticalBlockBorderWrapper"] h3 {
-            line-height: 1.5 !important;
-            word-break: break-word;
+        div[data-testid="stVerticalBlockBorderWrapper"] h3 code {
+            font-size: 11px !important;       /* 想更小可改 10px */
+            padding: 1px 4px !important;         /* 縮小左右內距 */
+            line-height: 1.25 !important;
+            white-space: nowrap !important;      /* 單一標籤不拆字 */
+            display: inline-block !important;
+            margin-top: 2px !important;
+            margin-bottom: 2px !important;
         }
+
+        /* 讓標題行高夠寬，標籤換行時上下不會黏在一起或被切到 */
+        div[data-testid="stVerticalBlockBorderWrapper"] h3 {
+            font-size: 1.15rem !important;
+            line-height: 1.65 !important;
+            white-space: normal !important;
+        }
+
+        /* 讓卡片內的 st.columns 正常堆疊，不強制撐破寬度 */
         div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHorizontalBlock"] {
             flex-wrap: wrap !important;
+            gap: 8px !important;
         }
         div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="column"] {
             min-width: 0 !important;
-            width: 100% !important;
+            flex: 1 1 100% !important;
         }
     }
     </style>
