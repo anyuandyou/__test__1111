@@ -1,0 +1,178 @@
+{
+  "release:bts_solos": {
+    "spotify_verified": true
+  },
+  "release:mono": {
+    "spotify_verified": false
+  },
+  "release:indigo": {
+    "spotify_verified": true
+  },
+  "release:rpwp": {
+    "spotify_verified": true
+  },
+  "rm:rm_awakening": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/e6/3c/86e63c01-cd66-c019-3010-6df3cae4a4fa/mzaf_1780044352485055619.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:rm_do_you": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/a0/53/afa053bf-462d-2ef0-bfb3-6510b9cfd1fe/mzaf_10275414510842855496.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:rm_adrift": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview123/v4/d3/0c/eb/d30cebaa-0753-2eec-ed77-260488d0edda/mzaf_5463253305847090676.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:bts_reflection": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ce/61/9a/ce619acc-40f8-5bf0-c6d8-5649dacc5d3c/mzaf_9048266760750013994.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:bts_trivia_love": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/8b/17/998b17a3-283b-3223-8ac1-c9d177cccddf/mzaf_18041515944001118989.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:bts_persona": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/40/01/3b/40013b31-25b2-c075-90a5-7a651aef0299/mzaf_6265105431117115894.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:mono_tokyo": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/15/78/3c/15783c75-7fc6-8c7b-9d21-a250e3ba0820/mzaf_10309974204405938734.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:mono_seoul": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ca/99/1c/ca991c96-ba02-8a26-b3e8-7ae4db1ae524/mzaf_258249569249197155.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:mono_moonchild": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8a/71/74/8a717478-a17f-b105-d5bb-52679bd82b58/mzaf_10651692690078303648.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:mono_everythingoes": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/2a/0b/992a0b91-8964-cf3f-5166-33dfc086db44/mzaf_14941209545627165004.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:mono_forever_rain": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ab/cb/11/abcb1193-bfad-473d-c266-2ce7e0e57356/mzaf_10362791993028212335.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:indigo_yun": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/59/29/b2/5929b27a-dcca-ef22-5f51-27959d8b43b0/mzaf_7189073419563384141.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:indigo_still_life": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c3/3d/6a/c33d6a53-f526-b6f9-5764-873bc33d94a0/mzaf_14257213708436123293.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:indigo_all_day": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/0c/06/d00c060b-c668-13e3-3b07-830bf970a262/mzaf_7942068243057138567.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:indigo_forgtful": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/17/de/17/17de178d-6873-f7ed-7406-7fdedd13c202/mzaf_13203259436417662305.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:indigo_closer": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/86/c3/c3/86c3c375-0b19-5a2a-5e6c-e5fdace416d5/mzaf_8228213125096962050.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:indigo_wild_flower": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/de/c3/e8/dec3e884-7237-9622-718a-12c5f48c5ca2/mzaf_3134455671785145822.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:rpwp_nuts": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/00/db/a7/00dba76e-9c57-8d15-c258-688ba2bf16f2/mzaf_9534672492216652448.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:rpwp_domodachi": {
+    "preview_url": "",
+    "spotify_verified": false
+  },
+  "rm:rpwp_groin": {
+    "preview_url": "",
+    "spotify_verified": false
+  },
+  "rm:rpwp_heaven": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/8b/5c/39/8b5c397e-b0ce-8343-b524-99eebd5add94/mzaf_9997371149437837029.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:rpwp_lost": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview112/v4/7e/ed/3f/7eed3f28-15c0-f79d-e58a-4d4d54c8c99b/mzaf_4738422540098049551.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:rpwp_come_back": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/98/3e/2c983ec6-b298-5813-9cf1-721cf3927dfd/mzaf_13440589460944606013.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "rm:feat_sexy_nukim": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/18/c5/9a/18c59a2b-6423-7b5f-e51b-10f1561ec46b/mzaf_18149122381581324517.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:feat_smoke_sprite": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/49/a6/1a/49a61a84-8d44-b3aa-c296-95379abffd96/mzaf_14185175664470891013.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "rm:feat_neva_play": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/8f/cb/ad/8fcbad0d-a890-f85c-cccd-fd40dbbd56f6/mzaf_15135084836299008534.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:mj_human_nature": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/5b/f8/a1/5bf8a1ce-68a9-896b-b9de-abbba22bc65a/mzaf_2514540964270694755.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:mj_rock_with_you": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/c3/12/bac31216-bfc5-68dd-1f86-955777ba5c77/mzaf_5177525496066876810.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "echo:mj_cant_help_it": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/0a/d0/020ad043-d2e8-d473-a813-ef19650870c8/mzaf_15238856684432207317.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:nujabes_feather": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/57/94/1f/57941f7d-796f-3643-ac12-0e96c214e3e9/mzaf_10549193640541459923.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:tribe_electric": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1b/1a/f2/1b1af283-3a8d-71ce-79a9-7c6ebdb26ca4/mzaf_8096826353053836454.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "echo:kendrick_wesley": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e5/5e/d0/e55ed0d4-7322-6e62-5628-2dd1bf9ecb1e/mzaf_14797433044280126864.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "echo:erykah_didnt_cha": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ac/09/d9/ac09d9cb-7234-ad06-7657-41adc3fe1732/mzaf_2376722871755655843.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:paak_come_down": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/fc/d3/3f/fcd33f59-4042-0e82-9874-57b03e3b80fe/mzaf_15868784565303228251.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:chet_almost_blue": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/71/89/2a/71892a04-af34-b690-93a0-2dc8accc7c45/mzaf_13972860435492431686.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:miles_blue_in_green": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/af/5d/60/af5d603d-d0db-c066-3fe6-54bb2b51bdfb/mzaf_1714770531795139058.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:glasper_afro_blue": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fa/7b/19/fa7b19b1-08ba-1471-7459-31c4fa5f4a75/mzaf_15793661495121678495.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:honne_day1": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/42/68/7a/42687a55-7599-31e4-6c3f-a30c6073e0c3/mzaf_11947453301200865019.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:simz_introvert": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ba/bc/c9/babcc926-74ed-25dd-0eab-4acb46489e1a/mzaf_6229760902578443955.plus.aac.p.m4a",
+    "spotify_verified": false
+  },
+  "echo:tyler_earfquake": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/d0/39/e9/d039e9dd-6e92-4d1d-3668-6a7c2c2cc870/mzaf_13378919472110564553.plus.aac.p.m4a",
+    "spotify_verified": true
+  },
+  "echo:frank_nights": {
+    "preview_url": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ba/11/dc/ba11dccd-16d2-9cd8-13f0-85b73acc0a09/mzaf_1304250511099243436.plus.aac.p.m4a",
+    "spotify_verified": true
+  }
+}
