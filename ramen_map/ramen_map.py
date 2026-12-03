@@ -707,7 +707,8 @@ with tab1:
                     if row["宵夜營業"]:
                         badges.append("`🌙 宵夜營業`")
                     
-                    st.subheader(f"{row['店名']}  {' '.join(badges)}")
+                    st.subheader(row["店名"])
+                    st.markdown(" ".join(badges))
                     st.markdown(f"**湯頭派系**：{row['湯頭派系']} ｜ **區域**：{row['區域']}（{row['鄰近站點']}）")
                     st.write(row["推薦亮點"])
                     st.caption(f"🕒 參考時段：{row['營業時段備註']} ｜ 📍 {row['地址']}")
