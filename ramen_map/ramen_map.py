@@ -121,6 +121,25 @@ st.markdown(
         border: 1.5px solid #11173B !important;
         border-radius: 10px;
     }
+    /* 手機版：縮小標籤（inline code）並避免卡片內欄位被裁切 */
+    @media (max-width: 768px) {
+        div[data-testid="stVerticalBlockBorderWrapper"] code {
+            font-size: 11px !important;
+            padding: 1px 5px !important;
+            line-height: 1.2 !important;
+            white-space: nowrap !important;
+        }
+
+        /* 若卡片內有並排欄位（st.columns），防止窄螢幕內容被切邊 */
+        div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="stHorizontalBlock"] {
+            flex-wrap: wrap !important;
+            gap: 6px !important;
+        }
+        div[data-testid="stVerticalBlockBorderWrapper"] [data-testid="column"] {
+            min-width: 0 !important;
+            flex: 1 1 auto !important;
+        }
+    }
     </style>
     """,
     unsafe_allow_html=True
