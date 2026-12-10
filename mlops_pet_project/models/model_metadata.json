@@ -1,0 +1,60 @@
+{
+  "created_at": "2026-12-10T12:53:52",
+  "dataset": "Pet_Adoption_Cleaned_Test.csv",
+  "n_train": 123349,
+  "n_test": 30762,
+  "split_strategy": "GroupShuffleSplit(group=animal_id, test_size=0.2)",
+  "features": [
+    "age_intake_years",
+    "intake_month",
+    "intake_weekday",
+    "animal_type",
+    "intake_type",
+    "sex_upon_intake",
+    "intake_condition",
+    "breed",
+    "color"
+  ],
+  "excluded_features": [
+    "animal_id",
+    "Days_in_Shelter"
+  ],
+  "models": {
+    "Adopted": {
+      "best_model_name": "RandomForest",
+      "cv_best_roc_auc": 0.7011209854043118,
+      "best_params": {
+        "n_estimators": 200,
+        "min_samples_leaf": 20,
+        "max_depth": 12
+      },
+      "test_metrics": {
+        "Accuracy": 0.699174305961901,
+        "Precision": 0.6980961497553712,
+        "Recall": 0.7858596743295019,
+        "F1": 0.7393826743269123,
+        "ROC_AUC": 0.7574400393907234,
+        "PR_AUC": 0.7598530722379628
+      }
+    },
+    "Long_Stay": {
+      "best_model_name": "HistGradientBoosting",
+      "cv_best_roc_auc": 0.627061688871321,
+      "best_params": {
+        "min_samples_leaf": 50,
+        "max_leaf_nodes": 127,
+        "max_iter": 300,
+        "learning_rate": 0.05,
+        "l2_regularization": 0.0
+      },
+      "test_metrics": {
+        "Accuracy": 0.719264027046356,
+        "Precision": 0.40876487053883837,
+        "Recall": 0.7134351145038168,
+        "F1": 0.5197419641864086,
+        "ROC_AUC": 0.7907260673213585,
+        "PR_AUC": 0.5278054935382205
+      }
+    }
+  }
+}

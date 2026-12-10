@@ -1,0 +1,14 @@
+- generic [ref=e2]:
+  - separator [ref=e3]
+  - iframe [ref=e8]:
+    - generic [ref=f1e2]:
+      - generic [ref=f1e3]:
+        - checkbox "我不是機器人" [ref=f1e7]
+        - generic [aria-hidden] [ref=f1e11]: 我不是機器人
+      - generic [ref=f1e12]: reCAPTCHA
+  - separator [ref=e9]
+  - generic [ref=e10]:
+    - text: 為何顯示此頁 我們的系統偵測到您的電腦網路送出的流量有異常情況。這頁是為了確認要求確實出自您本人，不是由自動程式發出。
+    - link "為什麼會發生這種情況？" [ref=e11] [cursor=pointer]:
+      - /url: "#"
+    - generic [ref=e12]: IP 位址：111.235.208.123時間：2026-12-10T03:07:09Z網址：https://news.google.com/search?q=nuse%20%E6%A9%9F%E5%99%A8%E4%BA%BA&hl=zh-TW&gl=TW&ceid=TW%3Azh-Hant

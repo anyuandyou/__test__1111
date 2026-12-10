@@ -1,0 +1,99 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - link [ref=e4] [cursor=pointer]:
+        - /url: /?FORM=Z9FD1
+        - heading "返回 Bing 搜尋" [level=1] [ref=e5]
+      - search [ref=e6]:
+        - button "搜尋" [ref=e9] [cursor=pointer]
+        - searchbox "在這裡輸入您的搜尋文字 - 系統會依您輸入的文字同步顯示搜尋建議" [ref=e10]: nuse機器人 台灣
+        - generic [ref=e11] [cursor=pointer]
+        - button "使用圖片來搜尋" [ref=e16] [cursor=pointer]
+    - complementary "帳戶獎勵和喜好設定" [ref=e18]:
+      - button "Microsoft Rewards" [ref=e19] [cursor=pointer]
+      - link [ref=e20] [cursor=pointer]:
+        - /url: javascript:void(0)
+        - button "登入" [ref=e23]
+      - button "設定與快速連結" [ref=e24] [cursor=pointer]
+    - navigation "主功能表" [ref=e25]:
+      - list [ref=e26]:
+        - listitem [ref=e27]:
+          - link "全部" [ref=e28] [cursor=pointer]:
+            - /url: /search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3&FORM=HDRSC1
+        - listitem [ref=e29]:
+          - link "AI 模式" [ref=e30] [cursor=pointer]:
+            - /url: /copilotsearch?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3&FORM=CSSCOP
+        - listitem [ref=e33]:
+          - link "網路模式" [ref=e34] [cursor=pointer]:
+            - /url: /search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3&webscp=1&FORM=HDRWSC
+        - listitem [ref=e35]:
+          - link "圖片" [ref=e36] [cursor=pointer]:
+            - /url: /images/search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3&FORM=HDRSC3
+        - listitem [ref=e37]:
+          - link "影片" [ref=e38] [cursor=pointer]:
+            - /url: /videos/search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3&FORM=HDRSC4
+        - listitem [ref=e39]:
+          - link "地圖" [ref=e40] [cursor=pointer]:
+            - /url: /maps?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3&FORM=HDRSC6
+        - listitem [ref=e41]:
+          - link "新聞" [ref=e42] [cursor=pointer]:
+            - /url: /?scope=news&FORM=HDRSC7
+        - listitem [ref=e43]:
+          - button "更多" [ref=e44] [cursor=pointer]
+  - generic [ref=e48]:
+    - navigation "類別欄" [ref=e50]:
+      - list [ref=e51]:
+        - listitem [ref=e52]:
+          - link "搜尋有關「熱門報導」的新聞" [ref=e54] [cursor=pointer]:
+            - /url: /news/search?q=%e7%86%b1%e9%96%80%e5%a0%b1%e5%b0%8e&nvaug=%5bNewsVertical+Category%3d%22rt_MaxClass%22%5d&FORM=NSBABR
+            - generic "熱門報導" [ref=e55]
+            - generic [ref=e58]: 熱門報導
+        - listitem [ref=e59]:
+          - link "搜尋有關「全球」的新聞" [ref=e61] [cursor=pointer]:
+            - /url: /news/search?q=%e5%85%a8%e7%90%83&nvaug=%5bNewsVertical+Category%3d%22rt_World%22%5d&FORM=NSBABR
+            - generic "全球" [ref=e62]
+            - generic [ref=e65]: 全球
+        - listitem [ref=e66]:
+          - link "搜尋有關「娛樂」的新聞" [ref=e68] [cursor=pointer]:
+            - /url: /news/search?q=%e5%a8%9b%e6%a8%82&nvaug=%5bNewsVertical+Category%3d%22rt_Entertainment%22%5d&FORM=NSBABR
+            - generic "娛樂" [ref=e69]
+            - generic [ref=e72]: 娛樂
+        - listitem [ref=e73]:
+          - link "搜尋有關「商業」的新聞" [ref=e75] [cursor=pointer]:
+            - /url: /news/search?q=%e5%95%86%e6%a5%ad&nvaug=%5bNewsVertical+Category%3d%22rt_Business%22%5d&FORM=NSBABR
+            - generic "商業" [ref=e76]
+            - generic [ref=e79]: 商業
+        - listitem [ref=e80]:
+          - link "搜尋有關「運動」的新聞" [ref=e82] [cursor=pointer]:
+            - /url: /news/search?q=%e9%81%8b%e5%8b%95&nvaug=%5bNewsVertical+Category%3d%22rt_Sports%22%5d&FORM=NSBABR
+            - generic "運動" [ref=e83]
+            - generic [ref=e86]: 運動
+        - listitem [ref=e87]:
+          - link "搜尋有關「科技」的新聞" [ref=e89] [cursor=pointer]:
+            - /url: /news/search?q=%e7%a7%91%e6%8a%80&nvaug=%5bNewsVertical+Category%3d%22rt_ScienceAndTechnology%22%5d&FORM=NSBABR
+            - generic "科技" [ref=e90]
+            - generic [ref=e95]: 科技
+    - generic [ref=e100]:
+      - generic [ref=e102]:
+        - list:
+          - listitem [ref=e103] [cursor=pointer]:
+            - button "日期" [ref=e104]
+          - listitem [ref=e106] [cursor=pointer]:
+            - button "最佳匹配" [ref=e107]
+      - generic [ref=e109]:
+        - img "找不到任何結果。" [ref=e111]
+        - link [ref=e113] [cursor=pointer]:
+          - /url: /news
+          - text: 找不到任何關於
+          - strong [ref=e114]: nuse機器人 台灣
+          - text: 的結果。
+  - button "意見反應" [ref=e117] [cursor=pointer]
+  - contentinfo [ref=e119]:
+    - generic [ref=e120]:
+      - list:
+        - listitem [ref=e121]:
+          - link "隱私權" [ref=e122] [cursor=pointer]:
+            - /url: http://go.microsoft.com/fwlink/?LinkId=521839
+        - listitem [ref=e123]:
+          - link "條款" [ref=e124] [cursor=pointer]:
+            - /url: http://go.microsoft.com/fwlink/?LinkID=246338

@@ -1,0 +1,313 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - button "跳至內容" [ref=e3] [cursor=pointer]
+    - button "協助工具意見反應" [ref=e6] [cursor=pointer]
+    - generic [ref=e9]:
+      - link [ref=e10] [cursor=pointer]:
+        - /url: /?FORM=Z9FD1
+        - heading "返回 Bing 搜尋" [level=1] [ref=e11]
+      - search [ref=e12]:
+        - generic [ref=e14] [cursor=pointer]
+        - searchbox "在這裡輸入您的搜尋文字 - 系統會依您輸入的文字同步顯示搜尋建議" [ref=e17]: nuse機器人 台灣 新聞
+        - generic [ref=e19] [cursor=pointer]
+        - button "使用圖片來搜尋" [ref=e24] [cursor=pointer]
+        - button "搜尋" [ref=e26] [cursor=pointer]
+    - complementary "帳戶獎勵和喜好設定" [ref=e28]:
+      - button "Microsoft Rewards" [ref=e29] [cursor=pointer]:
+        - generic [ref=e30]: Rewards
+      - link "登入" [ref=e46] [cursor=pointer]:
+        - /url: javascript:void(0)
+    - navigation "主功能表" [ref=e48]:
+      - list [ref=e49]:
+        - listitem [ref=e50]:
+          - link "全部" [ref=e51] [cursor=pointer]:
+            - /url: /?scope=web&FORM=HDRSC1
+        - listitem [ref=e52]:
+          - link "AI 模式" [ref=e53] [cursor=pointer]:
+            - /url: /copilotsearch?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3+%e6%96%b0%e8%81%9e&FORM=CSSCOP
+        - listitem [ref=e56]:
+          - link "網路模式" [ref=e57] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=738110dbf224a64bede512a19aa87d07c455a0b2325541e73a66978271b40089JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L3NlYXJjaD9xPW51c2UlZTYlYTklOWYlZTUlOTklYTglZTQlYmElYmErJWU1JThmJWIwJWU3JTgxJWEzKyVlNiU5NiViMCVlOCU4MSU5ZSZ3ZWJzY3A9MSZGT1JNPUhEUldTQw&ntb=1
+        - listitem [ref=e58]:
+          - link "圖片" [ref=e59] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=ec29a1098c88f2314dfb03a4cdf343261404901b9a20a429937ff02f1c6d1173JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L2ltYWdlcy9zZWFyY2g_cT1udXNlJWU2JWE5JTlmJWU1JTk5JWE4JWU0JWJhJWJhKyVlNSU4ZiViMCVlNyU4MSVhMyslZTYlOTYlYjAlZTglODElOWUmRk9STT1IRFJTQzM&ntb=1
+        - listitem [ref=e60]:
+          - link "影片" [ref=e61] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=c74da7d6ae4a21e621fa63f768036cb37f2ef4dd1a64c24b210f947015fbe48dJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L3ZpZGVvcy9zZWFyY2g_cT1udXNlJWU2JWE5JTlmJWU1JTk5JWE4JWU0JWJhJWJhKyVlNSU4ZiViMCVlNyU4MSVhMyslZTYlOTYlYjAlZTglODElOWUmRk9STT1IRFJTQzQ&ntb=1
+        - listitem [ref=e62]:
+          - link "地圖" [ref=e63] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=756d5f0967636df2e98ffe1b9e9d8cf4d300affa0cb5957df600ab159ca42123JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L21hcHM_cT1udXNlJWU2JWE5JTlmJWU1JTk5JWE4JWU0JWJhJWJhKyVlNSU4ZiViMCVlNyU4MSVhMyslZTYlOTYlYjAlZTglODElOWUmRk9STT1IRFJTQzY&ntb=1
+        - listitem [ref=e64]:
+          - link "新聞" [ref=e65] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=62c60f886454c035c10014ac27989e067053fca90cf2c2f4e44342dd8f98ca3bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L25ld3Mvc2VhcmNoP3E9bnVzZSVlNiVhOSU5ZiVlNSU5OSVhOCVlNCViYSViYSslZTUlOGYlYjAlZTclODElYTMrJWU2JTk2JWIwJWU4JTgxJTllJkZPUk09SERSU0M3&ntb=1
+        - listitem [ref=e66]:
+          - button "更多" [ref=e67] [cursor=pointer]
+  - generic [ref=e71]:
+    - main "搜尋結果" [ref=e72]:
+      - generic [ref=e74]:
+        - generic [aria-hidden] [ref=e75]:
+          - generic [ref=e76] [cursor=pointer]
+          - generic [ref=e79] [cursor=pointer]
+          - generic [ref=e82] [cursor=pointer]
+        - text: 86,400 個結果
+      - list [ref=e85]:
+        - listitem [ref=e86]:
+          - link "Rti 中央廣播電臺" [ref=e88] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=8e814a08c9c7e594c161a7b5a579978fbcd90a14687dce263154267defd735dbJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cucnRpLm9yZy50dy9uZXdzP3VpZD0zJnBpZD0xMDU1NTQ2&ntb=1
+            - generic [ref=e93]:
+              - generic [ref=e94]: Rti 中央廣播電臺
+              - generic [ref=e95]: https://www.rti.org.tw › news
+          - heading [level=2] [ref=e98]:
+            - link "富比世AI新星孫凡耘深耕機器人訓練 看好台灣引領實體浪潮-新聞-Rti" [ref=e99] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=8e814a08c9c7e594c161a7b5a579978fbcd90a14687dce263154267defd735dbJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cucnRpLm9yZy50dy9uZXdzP3VpZD0zJnBpZD0xMDU1NTQ2&ntb=1
+          - paragraph [ref=e101]:
+            - text: 5 天前 · [Rti央廣
+            - strong [ref=e102]: 新聞
+            - text: "] 各國競相布局"
+            - strong [ref=e103]: 機器人
+            - text: 產業。長期投入
+            - strong [ref=e104]: 機器人
+            - text: 與AI研究的
+            - strong [ref=e105]: 台灣
+            - text: 創業家孫凡耘 (Fan-Yun Sun)在矽谷人形
+            - strong [ref=e106]: 機器人
+            - text: ... AI …
+            - link "深入閱讀" [ref=e107] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=8e814a08c9c7e594c161a7b5a579978fbcd90a14687dce263154267defd735dbJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cucnRpLm9yZy50dy9uZXdzP3VpZD0zJnBpZD0xMDU1NTQ2&ntb=1
+        - listitem [ref=e108]:
+          - link "中央社 CNA" [ref=e110] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=889d89685f3965173b22caa06dffff9406668d37d5606bf67578c8b6fc28225bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY25hLmNvbS50dy9uZXdzL2FpdC8yMDI2MTIwNDAxMTEuYXNweA&ntb=1
+            - generic [ref=e115]:
+              - generic [ref=e116]: 中央社 CNA
+              - generic [ref=e117]: https://www.cna.com.tw › news › ait
+          - heading [level=2] [ref=e120]:
+            - link "富比世AI新星孫凡耘深耕機器人訓練 看好台灣引領實體浪潮【專訪】" [ref=e121] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=889d89685f3965173b22caa06dffff9406668d37d5606bf67578c8b6fc28225bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY25hLmNvbS50dy9uZXdzL2FpdC8yMDI2MTIwNDAxMTEuYXNweA&ntb=1
+          - paragraph [ref=e123]:
+            - text: 5 天前 · 來自
+            - strong [ref=e124]: 台灣
+            - text: 的富比世AI新星孫凡耘近日在矽谷人形
+            - strong [ref=e125]: 機器人
+            - text: 峰會演說，談
+            - strong [ref=e126]: 機器人
+            - text: 學習。中央社記者張欣瑜舊金山攝 115年12月4日
+        - listitem [ref=e127]:
+          - link "經濟日報" [ref=e129] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=8e4385389f7866e5bfc04065039a490665f7ea4e2326b05569974cc83ff5235bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9tb25leS51ZG4uY29tL21vbmV5L3N0b3J5LzU1OTkvOTkyMDE2Ng&ntb=1
+            - generic [ref=e134]:
+              - generic [ref=e135]: 經濟日報
+              - generic [ref=e136]: https://money.udn.com › money › story
+          - heading [level=2] [ref=e139]:
+            - link "富比世AI新星孫凡耘深耕機器人訓練 看好台灣引領實體浪潮 | 國際焦點 …" [ref=e140] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=8e4385389f7866e5bfc04065039a490665f7ea4e2326b05569974cc83ff5235bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9tb25leS51ZG4uY29tL21vbmV5L3N0b3J5LzU1OTkvOTkyMDE2Ng&ntb=1
+          - paragraph [ref=e142]:
+            - text: 5 天前 · 中央社 記者張欣瑜舊金山3日專電 各國競相布局
+            - strong [ref=e143]: 機器人
+            - text: 產業。長期投入
+            - strong [ref=e144]: 機器人
+            - text: 與AI研究的
+            - strong [ref=e145]: 台灣
+            - text: 創業家孫凡耘在矽谷人形
+            - strong [ref=e146]: 機器人
+            - text: …
+            - link "深入閱讀" [ref=e147] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=8e4385389f7866e5bfc04065039a490665f7ea4e2326b05569974cc83ff5235bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9tb25leS51ZG4uY29tL21vbmV5L3N0b3J5LzU1OTkvOTkyMDE2Ng&ntb=1
+        - listitem [ref=e148]:
+          - link "天下雜誌" [ref=e150] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=c4be8e3a273136334c890f47f92669fd6f4643deb99828cd32cde2937f077ad0JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY3cuY29tLnR3L2FydGljbGUvNTE0NTU5Mw&ntb=1
+            - generic [ref=e155]:
+              - generic [ref=e156]: 天下雜誌
+              - generic [ref=e157]: https://www.cw.com.tw › article
+          - heading [level=2] [ref=e160]:
+            - link "中國稱霸人形機器人 但為什麼還是「中看不中用」？" [ref=e161] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=c4be8e3a273136334c890f47f92669fd6f4643deb99828cd32cde2937f077ad0JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY3cuY29tLnR3L2FydGljbGUvNTE0NTU5Mw&ntb=1
+          - paragraph [ref=e163]:
+            - text: 16 小時前 · 新增10萬
+            - strong [ref=e164]: 台機器人
+            - text: ，對中國都市居民而言，親眼見到
+            - strong [ref=e165]: 機器人
+            - text: 、喝到
+            - strong [ref=e166]: 機器人
+            - text: 沖煮咖啡的機會都大增。 隨著低成本零件供應激 …
+            - link "深入閱讀" [ref=e167] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=c4be8e3a273136334c890f47f92669fd6f4643deb99828cd32cde2937f077ad0JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY3cuY29tLnR3L2FydGljbGUvNTE0NTU5Mw&ntb=1
+        - listitem [ref=e168]:
+          - link "newstaiwan.net" [ref=e170] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=be74007f8f3b616905f55075eb6b357d1081f61060a2c7473e5d2636e6b925b6JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9uZXdzdGFpd2FuLm5ldC8yMDI2LzEyLzA5LzUwOTUxOC8&ntb=1
+            - generic [ref=e175]:
+              - generic [ref=e176]: newstaiwan.net
+              - generic [ref=e177]: https://newstaiwan.net
+          - heading [level=2] [ref=e180]:
+            - link "台灣好報 - 實力超強！機器人遭扣留國際賽仍奪四連勝 義守生率隊逆 …" [ref=e181] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=be74007f8f3b616905f55075eb6b357d1081f61060a2c7473e5d2636e6b925b6JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9uZXdzdGFpd2FuLm5ldC8yMDI2LzEyLzA5LzUwOTUxOC8&ntb=1
+          - paragraph [ref=e183]:
+            - text: 23 小時前 · 義守大學智慧科技英語學士學位學程二年級學生李昱錚，從
+            - strong [ref=e184]: 機器人
+            - text: 競賽選手蛻變為國際賽事教練，帶領VIS國際實驗教 …
+            - link "深入閱讀" [ref=e185] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=be74007f8f3b616905f55075eb6b357d1081f61060a2c7473e5d2636e6b925b6JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9uZXdzdGFpd2FuLm5ldC8yMDI2LzEyLzA5LzUwOTUxOC8&ntb=1
+        - listitem [ref=e186]:
+          - link "setn.com" [ref=e188] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=4614875157c4ea4d36944d26e03ee9a817cd852e0bb9ff2585821787ed62d687JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9pbmV3cy5zZXRuLmNvbS9uZXdzLzE5NTIzNTY&ntb=1
+            - generic [ref=e193]:
+              - generic [ref=e194]: setn.com
+              - generic [ref=e195]: https://inews.setn.com › news
+          - heading [level=2] [ref=e198]:
+            - link "馬斯克點讚機器人 34台廠有望啖訂單 | 三立iNEWS | 三立新聞網 …" [ref=e199] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=4614875157c4ea4d36944d26e03ee9a817cd852e0bb9ff2585821787ed62d687JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9pbmV3cy5zZXRuLmNvbS9uZXdzLzE5NTIzNTY&ntb=1
+          - paragraph [ref=e201]:
+            - text: 5 小時前 · 其中，感測模組主要負責環境感知及3D影像偵測，相關個股包括
+            - strong [ref=e202]: 台
+            - text: 達電（2308）、凌華（6166）、所羅門（2359）、致 …
+            - link "深入閱讀" [ref=e203] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=4614875157c4ea4d36944d26e03ee9a817cd852e0bb9ff2585821787ed62d687JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9pbmV3cy5zZXRuLmNvbS9uZXdzLzE5NTIzNTY&ntb=1
+        - listitem [ref=e204]:
+          - link "TechNice科技島" [ref=e206] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=5886de3fef3944029497cbee1edc22b62bc6a5302251303bedcd8252504df449JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cudGVjaG5pY2UuY29tLnR3L3RlY2hub2xvZ3kvcm9ib3QvMTgwODY3Lw&ntb=1
+            - generic [ref=e211]:
+              - generic [ref=e212]: TechNice科技島
+              - generic [ref=e213]: https://www.technice.com.tw › technology › robot
+          - heading [level=2] [ref=e216]:
+            - link "鴻海人形機器人2026年上市！攜手川崎重工開發AI護理機器人" [ref=e217] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=5886de3fef3944029497cbee1edc22b62bc6a5302251303bedcd8252504df449JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cudGVjaG5pY2UuY29tLnR3L3RlY2hub2xvZ3kvcm9ib3QvMTgwODY3Lw&ntb=1
+          - paragraph [ref=e219]:
+            - text: 2025年7月7日 · 川崎重工業株式會社（Kawasaki Heavy Industries, Ltd.）日前宣布，已與臺灣的鴻海科技集團（Foxconn），共同開 …
+            - link "深入閱讀" [ref=e220] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=5886de3fef3944029497cbee1edc22b62bc6a5302251303bedcd8252504df449JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cudGVjaG5pY2UuY29tLnR3L3RlY2hub2xvZ3kvcm9ib3QvMTgwODY3Lw&ntb=1
+        - listitem [ref=e221]:
+          - link "聯合新聞網" [ref=e223] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=eb25b362f4954f24e139375d1be19f160a95a7a3ce7a17e1531a5aab3b51c859JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly91ZG4uY29tL25ld3Mvc3RvcnkvNzI0MC85NzAyMzU3&ntb=1
+            - generic [ref=e228]:
+              - generic [ref=e229]: 聯合新聞網
+              - generic [ref=e230]: https://udn.com › news › story
+          - heading [level=2] [ref=e233]:
+            - link "上緯搶攻AI機器人新局串聯10餘家夥伴 台灣AI機器人生態系首度亮相" [ref=e234] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=eb25b362f4954f24e139375d1be19f160a95a7a3ce7a17e1531a5aab3b51c859JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly91ZG4uY29tL25ld3Mvc3RvcnkvNzI0MC85NzAyMzU3&ntb=1
+          - paragraph [ref=e236]:
+            - text: 2026年8月19日 ·
+            - strong [ref=e237]: 台灣
+            - text: 擁有半導體、ICT、精密機械與高性能材料等世界級的製造供應鏈，不應只扮演零組件供應者，更要跨出打造
+            - strong [ref=e238]: 台
+            - text: …
+            - link "深入閱讀" [ref=e239] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=eb25b362f4954f24e139375d1be19f160a95a7a3ce7a17e1531a5aab3b51c859JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly91ZG4uY29tL25ld3Mvc3RvcnkvNzI0MC85NzAyMzU3&ntb=1
+        - listitem [ref=e240]:
+          - link "中時新聞網" [ref=e242] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=9e3fc354e01dd5948a071c0f9b7a009606d37057a82e9925807357fe8af21384JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjYxMjAzMDAyNTkwLTI2MDQwNw&ntb=1
+            - generic [ref=e247]:
+              - generic [ref=e248]: 中時新聞網
+              - generic [ref=e249]: https://www.chinatimes.com › realtimenews
+          - heading [level=2] [ref=e252]:
+            - link "廖明輝專欄》中國管制機器人出口 台灣突圍契機在價值 - 海納百川 - 中 …" [ref=e253] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=9e3fc354e01dd5948a071c0f9b7a009606d37057a82e9925807357fe8af21384JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjYxMjAzMDAyNTkwLTI2MDQwNw&ntb=1
+          - paragraph [ref=e255]:
+            - text: 6 天前 · 中國商務部與海關總署日前宣布自12月29日起，對部分腿式
+            - strong [ref=e256]: 機器人
+            - text: 、一體化關節及相關軟體與技術實施出口管制。從
+            - strong [ref=e257]: 機器人
+            - text: 本 …
+            - link "深入閱讀" [ref=e258] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=9e3fc354e01dd5948a071c0f9b7a009606d37057a82e9925807357fe8af21384JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjYxMjAzMDAyNTkwLTI2MDQwNw&ntb=1
+        - listitem [ref=e259]:
+          - generic [ref=e260]:
+            - link "探索此影像" [ref=e263] [cursor=pointer]:
+              - /url: https://www.bing.com/ck/a?!&&p=14051af14a091e3f51a9bbed16f13f79dfe5fc8aee9c3dda59bf1d51625ec530JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjUwODI0MDAwMDE0LTI2MDQxMA&ntb=1
+            - generic [ref=e265]:
+              - link "中時新聞網" [ref=e267] [cursor=pointer]:
+                - /url: https://www.bing.com/ck/a?!&&p=14051af14a091e3f51a9bbed16f13f79dfe5fc8aee9c3dda59bf1d51625ec530JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjUwODI0MDAwMDE0LTI2MDQxMA&ntb=1
+                - generic [ref=e272]:
+                  - generic [ref=e273]: 中時新聞網
+                  - generic [ref=e274]: https://www.chinatimes.com › realtimenews
+              - heading [level=2] [ref=e277]:
+                - link "人形機器人戰力爆棚 3台廠供應鏈火力全開 - 財經 - 中時 …" [ref=e278] [cursor=pointer]:
+                  - /url: https://www.bing.com/ck/a?!&&p=14051af14a091e3f51a9bbed16f13f79dfe5fc8aee9c3dda59bf1d51625ec530JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjUwODI0MDAwMDE0LTI2MDQxMA&ntb=1
+              - paragraph [ref=e279]:
+                - text: 2025年8月24日 · 八月以來，繼中國的世界
+                - strong [ref=e280]: 機器人
+                - text: 大會及世界人形
+                - strong [ref=e281]: 機器人
+                - text: 運動會後，「
+                - strong [ref=e282]: 台灣機器人
+                - text: 與智慧自 …
+                - link "深入閱讀" [ref=e283] [cursor=pointer]:
+                  - /url: https://www.bing.com/ck/a?!&&p=14051af14a091e3f51a9bbed16f13f79dfe5fc8aee9c3dda59bf1d51625ec530JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly93d3cuY2hpbmF0aW1lcy5jb20vcmVhbHRpbWVuZXdzLzIwMjUwODI0MDAwMDE0LTI2MDQxMA&ntb=1
+        - listitem [ref=e285]:
+          - generic [ref=e287]:
+            - heading [level=2] [ref=e289]:
+              - link "Nuse機器人 台灣 新聞 的影片" [ref=e290] [cursor=pointer]:
+                - /url: https://www.bing.com/ck/a?!&&p=678064ca3507a1598e91bced5c790e81cdef17ee7e3092d1c42944dcbb94279dJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L3ZpZGVvcy9zZWFyY2g_cT1udXNlJWU2JWE5JTlmJWU1JTk5JWE4JWU0JWJhJWJhKyVlNSU4ZiViMCVlNyU4MSVhMyslZTYlOTYlYjAlZTglODElOWUmcXB2dD1udXNlJWU2JWE5JTlmJWU1JTk5JWE4JWU0JWJhJWJhKyVlNSU4ZiViMCVlNyU4MSVhMyslZTYlOTYlYjAlZTglODElOWUmRk9STT1WRFJF&ntb=1
+            - generic [ref=e296]:
+              - 'link "機器人煮菜、長照！物理AI走入生活不是夢 工研院加速研發4大場域應用！物流揀貨、工廠巡檢...市場潛力無窮｜非凡財經新聞｜20261208 來自 YouTube · 時間長度: 5 分鐘 14 秒 · 500 觀看人次 · 上傳於 1 天前 · 由「USTV 非凡電視」上傳 · 按一下播放。 · ※下載非凡新聞APP看更多：https://reurl.cc/jr7A5p ※下載非凡商業APP學理財：https://reurl.cc/oYLj9j 正當國際科技巨頭紛紛押注下一個兆元級「物理AI」產業之際，看準市場成長潛力以及全球缺工趨勢，工研院也加速機器人研發布局。從煮拉麵、醫療照護到物流揀貨 ..." [ref=e299] [cursor=pointer]':
+                - /url: https://www.bing.com/ck/a?!&&p=0d6993262be7b78b018adbd55a37675eea202d5cf7c7a4c7b7f7fd92790f690bJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L3ZpZGVvcy9yaXZlcnZpZXcvcmVsYXRlZHZpZGVvP3E9bnVzZSVlNiVhOSU5ZiVlNSU5OSVhOCVlNCViYSViYSslZTUlOGYlYjAlZTclODElYTMrJWU2JTk2JWIwJWU4JTgxJTllJm1pZD01MzhFNEU2NzMzNzI2QkY0MzY3MTUzOEU0RTY3MzM3MjZCRjQzNjcxJmNodXJsPSZGT1JNPVZJUkU&ntb=1
+                - generic [ref=e300]:
+                  - generic [ref=e301]: 5:14
+                  - generic [ref=e310]:
+                    - generic "機器人煮菜、長照！物理AI走入生活不是夢 工研院加速研發4大場域應用！物流揀貨、工廠巡檢...市場潛力無窮｜非凡財經新聞｜20261208" [ref=e311]:
+                      - generic "機器人煮菜、長照！物理AI走入生活不是夢 工研院加速研發4大場域應用！物流揀貨、工廠巡檢...市場潛力無窮｜非凡財經新聞｜20261208" [ref=e312]:
+                        - text: 機器人煮菜、長照！物理AI走入生活不是夢
+                        - strong [ref=e313]
+                        - text: 工研院加速研發4大場域應用！物流揀貨、工廠巡檢...市場潛力無窮｜非 …
+                    - generic [ref=e314]:
+                      - generic [ref=e315]:
+                        - img "影片來源網站" [ref=e316]
+                        - text: YouTube · USTV 非凡電視
+                      - generic [ref=e317]: 500 觀看人次 · 1 天前
+              - link "AI機器人 緩解護理荒 幫「送藥.導覽.視訊診療」｜TVBS新聞 @TVBSNEWS01 來自 tvbs.com.tw · 上傳於 4 天前 · 按一下播放。 · AI機器人 緩解護理荒 幫「送藥.導覽.視訊診療」｜TVBS新聞 @TVBSNEWS01" [ref=e320] [cursor=pointer]:
+                - /url: https://www.bing.com/ck/a?!&&p=2692f52b9ff2554ca48f8f8147bee5b175005826176da836a87ae587b92cc1f7JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cHM6Ly9uZXdzLnR2YnMuY29tLnR3L3ZpZGVvcy80aTFZdVVyTTY0Yw&ntb=1
+                - generic [ref=e327]:
+                  - generic "AI機器人 緩解護理荒 幫「送藥.導覽.視訊診療」｜TVBS新聞 @TVBSNEWS01" [ref=e328]:
+                    - text: AI機器人
+                    - strong [ref=e329]
+                    - text: 緩解護理荒
+                    - strong [ref=e330]
+                    - text: 幫「送藥.導覽.視訊診療」｜TVBS
+                    - strong [ref=e331]: 新聞
+                    - strong [ref=e332]
+                    - text: "@TVBSNEWS01"
+                  - generic [ref=e333]:
+                    - generic [ref=e334]: tvbs.com.tw
+                    - generic [ref=e335]: 4 天前
+              - 'link "串聯遠距健康管理!AI陪伴機器人首亮相｜TVBS新聞 @TVBSNEWS01 來自 YouTube · 時間長度: 1 分鐘 51 秒 · 1856 觀看人次 · 上傳於 5 天前 · 由「TVBS NEWS」上傳 · 按一下播放。 · 集結650家機構、2,100個展位，台灣醫療科技展盛大登場，匯聚國內外醫療、生技與科技產業能量，展現醫療與智慧照護的最新發展。其中，中醫大暨醫療體系以五大核心亮點為展區主軸，從智慧科技到臨床應用，展現跨領域整合實力，成為展場焦點。 #醫療展 # ..." [ref=e338] [cursor=pointer]':
+                - /url: https://www.bing.com/ck/a?!&&p=2562d3dffe279594f1f3a8707813c0f3b0264d470006b0b0f60204b6b9ad36bbJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1L3ZpZGVvcy9yaXZlcnZpZXcvcmVsYXRlZHZpZGVvP3E9bnVzZSVlNiVhOSU5ZiVlNSU5OSVhOCVlNCViYSViYSslZTUlOGYlYjAlZTclODElYTMrJWU2JTk2JWIwJWU4JTgxJTllJm1pZD0zMzY5Q0M2M0VFMTY0RUIwNEYzRTMzNjlDQzYzRUUxNjRFQjA0RjNFJmNodXJsPSZGT1JNPVZJUkU&ntb=1
+                - generic [ref=e339]:
+                  - generic [ref=e340]: 1:51
+                  - generic [ref=e349]:
+                    - generic "串聯遠距健康管理!AI陪伴機器人首亮相｜TVBS新聞 @TVBSNEWS01" [ref=e350]:
+                      - text: 串聯遠距健康管理!AI陪伴機器人首亮相｜TVBS
+                      - strong [ref=e351]: 新聞
+                      - strong [ref=e352]
+                      - text: "@TVBSNEWS01"
+                    - generic [ref=e353]:
+                      - generic [ref=e354]:
+                        - img "影片來源網站" [ref=e355]
+                        - text: YouTube · TVBS NEWS
+                      - generic [ref=e356]: 1856 觀看人次 · 5 天前
+        - listitem [ref=e357]:
+          - link "部分搜尋結果已被移除" [ref=e359] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=a3f19831e827f8f0ccb722e4522c7088110096d9a270efa864bef821e74a88bbJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cDovL2dvLm1pY3Jvc29mdC5jb20vZndsaW5rLz9MaW5rSUQ9NjE3MzUw&ntb=1
+        - listitem [ref=e360]:
+          - navigation "更多「nuse機器人 台灣 新聞」的搜尋結果" [ref=e361]:
+            - list [ref=e362]:
+              - listitem [ref=e363]:
+                - generic "第 1 頁" [ref=e364]: "1"
+              - listitem [ref=e365]:
+                - link "第 2 頁" [ref=e366] [cursor=pointer]:
+                  - /url: /search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3+%e6%96%b0%e8%81%9e&setlang=zh-Hant&cc=TW&FPIG=D10D64CB4B554F12A52F9D1C8E85DB93&first=11&FORM=PERE
+                  - text: "2"
+              - listitem [ref=e367]:
+                - link "第 3 頁" [ref=e368] [cursor=pointer]:
+                  - /url: /search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3+%e6%96%b0%e8%81%9e&setlang=zh-Hant&cc=TW&FPIG=D10D64CB4B554F12A52F9D1C8E85DB93&first=21&FORM=PERE1
+                  - text: "3"
+              - listitem [ref=e369]:
+                - link "下一頁" [ref=e370] [cursor=pointer]:
+                  - /url: /search?q=nuse%e6%a9%9f%e5%99%a8%e4%ba%ba+%e5%8f%b0%e7%81%a3+%e6%96%b0%e8%81%9e&setlang=zh-Hant&cc=TW&FPIG=D10D64CB4B554F12A52F9D1C8E85DB93&first=11&FORM=PORE
+    - complementary "更多結果"
+  - contentinfo [ref=e371]:
+    - generic [ref=e372]:
+      - list:
+        - listitem [ref=e373]:
+          - link "隱私權" [ref=e374] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=3a39b98daa1c21d62309460448014db1e44618f3596cae42ee88c399c139344cJmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cDovL2dvLm1pY3Jvc29mdC5jb20vZndsaW5rLz9MaW5rSWQ9NTIxODM5&ntb=1
+        - listitem [ref=e375]:
+          - link "條款" [ref=e376] [cursor=pointer]:
+            - /url: https://www.bing.com/ck/a?!&&p=cb30032e73c3cce1bfc87ce72d01a534d0ad93d9ec380c4a8f44990983b13af9JmltdHM9MTc5Njc3NDQwMA&ptn=3&ver=2&hsh=4&fclid=204659c9-dc4a-6c40-1569-41e2dd566d5f&u=a1aHR0cDovL2dvLm1pY3Jvc29mdC5jb20vZndsaW5rLz9MaW5rSUQ9MjQ2MzM4&ntb=1
