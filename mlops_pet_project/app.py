@@ -17,90 +17,6 @@ st.set_page_config(
 )
 
 
-# ==========================================
-# Theme Accent: Soft Orange
-# Keep Streamlit's original layout and neutral colors; change accent only.
-# The matching .streamlit/config.toml sets Streamlit's native primary color.
-# ==========================================
-st.markdown(
-    """
-    <style>
-    :root {
-        --soft-orange: #D99A5B;
-        --soft-orange-hover: #C98548;
-        --text-color: #2F281D;
-        --soft-orange-light: #F4E3D0;
-    }
-    body,
-    [data-testid="stApp"],
-    [data-testid="stSidebar"],
-    [data-testid="stMarkdown"],
-    [data-testid="stMetric"] {
-        color: #2F281D !important;
-    }
-
-    /* Primary action buttons */
-    button[kind="primary"],
-    [data-testid="stBaseButton-primary"] {
-        background: var(--soft-orange) !important;
-        border-color: var(--soft-orange) !important;
-        color: #FFFFFF !important;
-    }
-    button[kind="primary"]:hover,
-    [data-testid="stBaseButton-primary"]:hover {
-        background: var(--soft-orange-hover) !important;
-        border-color: var(--soft-orange-hover) !important;
-        color: #FFFFFF !important;
-    }
-
-    /* Sliders: filled track, thumb and focus ring */
-    [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] {
-        background-color: var(--soft-orange) !important;
-        border-color: var(--soft-orange) !important;
-        box-shadow: 0 0 0 0.2rem rgba(217, 154, 91, 0.18) !important;
-    }
-    [data-testid="stSlider"] [data-baseweb="slider"] > div > div > div {
-        background-color: var(--soft-orange) !important;
-    }
-
-    /* Selected segmented navigation and filter pills */
-    [data-testid="stSegmentedControl"] button[aria-pressed="true"],
-    [data-testid="stPills"] button[aria-pressed="true"] {
-        background-color: var(--soft-orange-light) !important;
-        border-color: var(--soft-orange) !important;
-        color: #8A5935 !important;
-    }
-
-    /* Checkbox and radio selected states */
-    [data-testid="stCheckbox"] input:checked,
-    [data-testid="stRadio"] input:checked,
-    [data-baseweb="checkbox"] input:checked,
-    [data-baseweb="radio"] input:checked {
-        accent-color: var(--soft-orange) !important;
-    }
-    [data-baseweb="checkbox"] [aria-checked="true"],
-    [data-baseweb="radio"] [aria-checked="true"] {
-        border-color: var(--soft-orange) !important;
-        background-color: var(--soft-orange) !important;
-    }
-
-    /* Focus borders on text inputs, text areas and select boxes */
-    input:focus, textarea:focus,
-    [data-baseweb="select"]:focus-within,
-    [data-testid="stNumberInput"]:focus-within {
-        border-color: var(--soft-orange) !important;
-        box-shadow: 0 0 0 1px var(--soft-orange) !important;
-    }
-
-    /* Links */
-    a {
-        color: var(--soft-orange-hover) !important;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
-
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "Pet_Adoption_Cleaned_Test.csv"
 MODEL_DIR = BASE_DIR / "models"
@@ -188,37 +104,46 @@ options = get_feature_options(df)
 # ==========================================
 with st.sidebar:
     st.markdown("### :material/model_training: MLOps 專題資訊")
+    st.badge("模型已載入", icon=":material/check_circle:", color="green")
     st.caption(f"資料集：`{metadata['dataset']}`")
-    st.caption(f"訓練集：{metadata['n_train']:,} 筆 | 測試集：{metadata['n_test']:,} 筆")
-    st.caption("切分策略：`GroupShuffleSplit` (依 `animal_id`)")
-    st.divider()
-    st.markdown("**入所已知特徵 (9 項)**")
-    for feat in metadata["features"]:
-        st.markdown(f"- `{feat}`")
-    st.markdown("**已排除洩漏欄位**")
-    for feat in metadata["excluded_features"]:
-        st.markdown(f"- `{feat}`")
+    st.caption(f"訓練集 {metadata['n_train']:,} 筆 ・ 測試集 {metadata['n_test']:,} 筆")
+    st.caption("切分策略：`GroupShuffleSplit`（依 `animal_id`）")
+    st.space("small")
+    st.markdown(
+        f":orange-badge[:material/favorite: Adopted · {metadata['models']['Adopted']['best_model_name']}] "
+        f":orange-badge[:material/schedule: Long_Stay · {metadata['models']['Long_Stay']['best_model_name']}]"
+    )
+    with st.expander("特徵與洩漏欄位", icon=":material/list_alt:"):
+        st.markdown("**入所已知特徵（9 項）**")
+        st.markdown("\n".join(f"- `{feat}`" for feat in metadata["features"]))
+        st.markdown("**已排除洩漏欄位**")
+        st.markdown("\n".join(f"- `{feat}`" for feat in metadata["excluded_features"]))
+    st.space("small")
+    st.caption(f"模型建立：{metadata['created_at'][:10]}")
 
-st.title(":material/pets: 收容所動物領養與長期滯留預測系統")
-st.caption("透過動物進入收容所時的 9 項已知特徵，即時預測是否會被領養 (`Adopted`) 與是否會長期滯留 (`Long_Stay`)。")
+st.title("收容所動物領養與長期滯留預測", icon=":material/pets:")
+st.caption("以動物入所當下的 9 項已知特徵，預測是否會被領養，以及是否可能長期滯留。")
+with st.container(horizontal=True):
+    st.badge("雙模型推論", icon=":material/model_training:", color="primary")
+    st.badge("GroupShuffleSplit", icon=":material/splitscreen:", color="gray")
+    st.badge("防止資料洩漏", icon=":material/verified_user:", color="green")
 
 view = st.segmented_control(
     "選擇功能模組",
-    options=["即時入所預測", "模型評估與 MLOps 摘要", "收容所數據探索 (EDA)"],
-    default="即時入所預測",
+    options=["即時預測", "模型評估", "資料探索"],
+    default="即時預測",
     key="main_nav",
     label_visibility="collapsed",
 )
 if view is None:
-    view = "即時入所預測"
-
-st.divider()
+    view = "即時預測"
 
 # ==========================================
 # View 1: Real-time & Batch Inference
 # ==========================================
-if view == "即時入所預測":
-    st.subheader(":material/online_prediction: 單筆入所動物即時雙模型預測")
+if view == "即時預測":
+    st.subheader("單筆入所即時預測", icon=":material/online_prediction:")
+    st.caption("輸入動物入所時的觀察值，取得領養與長期滯留的即時機率。")
 
     with st.form("single_prediction_form", border=True):
         col1, col2, col3 = st.columns(3)
@@ -258,41 +183,36 @@ if view == "即時入所預測":
         adopted_prob = float(adopted_model.predict_proba(input_df)[0, 1])
         long_stay_prob = float(long_stay_model.predict_proba(input_df)[0, 1])
 
-        res_col1, res_col2 = st.columns(2)
+        res_col1, res_col2 = st.columns(2, gap="medium")
         with res_col1:
-            with st.container(border=True):
-                st.metric(
-                    "被領養機率 (Adopted)",
-                    f"{adopted_prob:.1%}",
-                    delta=f"使用模型: {metadata['models']['Adopted']['best_model_name']}",
-                    delta_color="off",
-                )
+            with st.container(border=True, height="stretch"):
+                st.metric("被領養機率", f"{adopted_prob:.1%}", icon=":material/favorite:")
+                st.caption(f"使用模型：{metadata['models']['Adopted']['best_model_name']}")
+                st.progress(adopted_prob)
                 render_prediction_badge(adopted_prob, "高機率被領養", "領養機率偏低", high_is_good=True)
 
         with res_col2:
-            with st.container(border=True):
-                st.metric(
-                    "長期滯留風險 (Long_Stay)",
-                    f"{long_stay_prob:.1%}",
-                    delta=f"使用模型: {metadata['models']['Long_Stay']['best_model_name']}",
-                    delta_color="off",
-                )
+            with st.container(border=True, height="stretch"):
+                st.metric("長期滯留風險", f"{long_stay_prob:.1%}", icon=":material/schedule:")
+                st.caption(f"使用模型：{metadata['models']['Long_Stay']['best_model_name']}")
+                st.progress(long_stay_prob)
                 render_prediction_badge(long_stay_prob, "高長期滯留風險", "一般滯留風險", high_is_good=False)
 
         with st.container(border=True):
-            st.markdown("**收容所資源配置建議**")
+            st.subheader("收容所資源配置建議", icon=":material/volunteer_activism:")
             if adopted_prob >= 0.5 and long_stay_prob < 0.5:
-                st.info("此動物具備良好領養潛力且滯留風險低，建議安排常規曝光與線上領養刊登。", title="一般推廣組")
+                st.info("此動物具備良好領養潛力且滯留風險低，建議安排常規曝光與線上領養刊登。", title="一般推廣組", icon=":material/campaign:")
             elif adopted_prob < 0.5 and long_stay_prob >= 0.5:
-                st.warning("此動物領養機率較低且有長期滯留風險，建議優先評估醫療照護、行為訓練或媒合中途寄養家庭。", title="重點關懷與介入組")
+                st.warning("此動物領養機率較低且有長期滯留風險，建議優先評估醫療照護、行為訓練或媒合中途寄養家庭。", title="重點關懷與介入組", icon=":material/health_and_safety:")
             elif adopted_prob >= 0.5 and long_stay_prob >= 0.5:
-                st.info("此動物雖有領養機會但可能需較長等待時間，建議提前強化社群推廣或提供特定族群媒合。", title="積極媒合組")
+                st.info("此動物雖有領養機會但可能需較長等待時間，建議提前強化社群推廣或提供特定族群媒合。", title="積極媒合組", icon=":material/handshake:")
             else:
-                st.info("領養機率與長期滯留風險皆偏低（可能為其他出所途徑如原主領回或野生動物野放），請依入所類型進行標準作業。", title="標準作業組")
+                st.info("領養機率與長期滯留風險皆偏低（可能為其他出所途徑如原主領回或野生動物野放），請依入所類型進行標準作業。", title="標準作業組", icon=":material/assignment:")
 
-    st.subheader(":material/upload_file: 批次 CSV 離線推論")
+    st.subheader("批次 CSV 推論", icon=":material/upload_file:")
     with st.container(border=True):
-        st.caption("上傳包含上述 9 個入所特徵欄位的 CSV 檔案，系統將批次產出領養與長期滯留預測結果。")
+        st.caption("上傳包含 9 個入所特徵欄位的 CSV 檔案，系統將批次產出領養與長期滯留預測結果。")
+        st.caption("必要欄位：" + "、".join(f"`{col}`" for col in metadata["features"]))
         uploaded_file = st.file_uploader("選擇 CSV 檔案", type=["csv"], key="batch_csv")
         if uploaded_file is not None:
             batch_df = pd.read_csv(uploaded_file)
@@ -309,7 +229,20 @@ if view == "即時入所預測":
                 out_df["Pred_Long_Stay"] = long_stay_model.predict(X_batch)
 
                 st.success(f"已完成 {len(out_df):,} 筆資料推論。", icon=":material/task_alt:")
-                st.dataframe(out_df.head(50), alt="批次推論結果預覽（前 50 筆）", width="stretch")
+                st.dataframe(
+                    out_df.head(50),
+                    hide_index=True,
+                    width="stretch",
+                    column_config={
+                        "Pred_Adopted_Prob": st.column_config.ProgressColumn(
+                            "領養機率", min_value=0.0, max_value=1.0, format="%.2f"
+                        ),
+                        "Pred_Long_Stay_Prob": st.column_config.ProgressColumn(
+                            "滯留機率", min_value=0.0, max_value=1.0, format="%.2f"
+                        ),
+                    },
+                    alt="批次推論結果預覽（前 50 筆）",
+                )
                 st.download_button(
                     "下載完整推論結果 (CSV)",
                     data=out_df.to_csv(index=False).encode("utf-8-sig"),
@@ -321,16 +254,19 @@ if view == "即時入所預測":
 # ==========================================
 # View 2: Model Evaluation & MLOps Summary
 # ==========================================
-elif view == "模型評估與 MLOps 摘要":
-    st.subheader(":material/leaderboard: 雙目標最佳模型測試集表現")
+elif view == "模型評估":
+    st.subheader("模型評估與 MLOps 摘要", icon=":material/leaderboard:")
+    st.caption("以群組切分的獨立測試集，比較兩個最終模型的表現與調校結果。")
 
     adopted_info = metadata["models"]["Adopted"]
     long_stay_info = metadata["models"]["Long_Stay"]
 
     m_col1, m_col2 = st.columns(2)
     with m_col1:
-        with st.container(border=True):
-            st.markdown(f"#### 目標 1：`Adopted`（{adopted_info['best_model_name']}）")
+        with st.container(border=True, height="stretch"):
+            st.subheader("Adopted｜是否被領養", icon=":material/favorite:")
+            st.badge(adopted_info["best_model_name"], icon=":material/model_training:", color="primary")
+            st.caption("測試集表現")
             r1 = st.columns(3)
             r1[0].metric("ROC-AUC", f"{adopted_info['test_metrics']['ROC_AUC']:.4f}")
             r1[1].metric("PR-AUC", f"{adopted_info['test_metrics']['PR_AUC']:.4f}")
@@ -339,12 +275,21 @@ elif view == "模型評估與 MLOps 摘要":
             r2[0].metric("Accuracy", f"{adopted_info['test_metrics']['Accuracy']:.4f}")
             r2[1].metric("Precision", f"{adopted_info['test_metrics']['Precision']:.4f}")
             r2[2].metric("Recall", f"{adopted_info['test_metrics']['Recall']:.4f}")
-            st.caption(f"3-Fold CV ROC-AUC: `{adopted_info['cv_best_roc_auc']:.4f}`")
-            st.json(adopted_info["best_params"], expanded=False)
+            st.caption(f"3-Fold CV ROC-AUC：`{adopted_info['cv_best_roc_auc']:.4f}`")
+            st.caption("最佳參數")
+            st.dataframe(
+                pd.DataFrame(
+                    [{"參數": key, "值": str(value)} for key, value in adopted_info["best_params"].items()]
+                ),
+                hide_index=True,
+                width="stretch",
+            )
 
     with m_col2:
-        with st.container(border=True):
-            st.markdown(f"#### 目標 2：`Long_Stay`（{long_stay_info['best_model_name']}）")
+        with st.container(border=True, height="stretch"):
+            st.subheader("Long_Stay｜是否長期滯留", icon=":material/schedule:")
+            st.badge(long_stay_info["best_model_name"], icon=":material/model_training:", color="primary")
+            st.caption("測試集表現")
             r1 = st.columns(3)
             r1[0].metric("ROC-AUC", f"{long_stay_info['test_metrics']['ROC_AUC']:.4f}")
             r1[1].metric("PR-AUC", f"{long_stay_info['test_metrics']['PR_AUC']:.4f}")
@@ -353,8 +298,15 @@ elif view == "模型評估與 MLOps 摘要":
             r2[0].metric("Accuracy", f"{long_stay_info['test_metrics']['Accuracy']:.4f}")
             r2[1].metric("Precision", f"{long_stay_info['test_metrics']['Precision']:.4f}")
             r2[2].metric("Recall", f"{long_stay_info['test_metrics']['Recall']:.4f}")
-            st.caption(f"3-Fold CV ROC-AUC: `{long_stay_info['cv_best_roc_auc']:.4f}`")
-            st.json(long_stay_info["best_params"], expanded=False)
+            st.caption(f"3-Fold CV ROC-AUC：`{long_stay_info['cv_best_roc_auc']:.4f}`")
+            st.caption("最佳參數")
+            st.dataframe(
+                pd.DataFrame(
+                    [{"參數": key, "值": str(value)} for key, value in long_stay_info["best_params"].items()]
+                ),
+                hide_index=True,
+                width="stretch",
+            )
 
     # Metrics comparison chart
     metric_rows = []
@@ -368,29 +320,37 @@ elif view == "模型評估與 MLOps 摘要":
     metrics_df = pd.DataFrame(metric_rows)
 
     with st.container(border=True):
-        st.markdown("**雙模型測試集指標對比**")
+        st.subheader("雙模型測試集指標對比", icon=":material/bar_chart:")
         chart = (
             alt.Chart(metrics_df)
             .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
             .encode(
-                x=alt.X("評估指標:N", title="評估指標", sort=["ROC_AUC", "PR_AUC", "F1", "Accuracy", "Precision", "Recall"]),
-                y=alt.Y("分數:Q", title="分數", scale=alt.Scale(domain=[0, 1])),
+                x=alt.X(
+                    "評估指標:N",
+                    title=None,
+                    sort=["ROC_AUC", "PR_AUC", "F1", "Accuracy", "Precision", "Recall"],
+                    axis=alt.Axis(labelAngle=0),
+                ),
+                y=alt.Y("分數:Q", title="分數", scale=alt.Scale(domain=[0, 1]), axis=alt.Axis(format=".0%")),
                 color=alt.Color(
-                    "目標變數:N", title="模型",
-                    scale=alt.Scale(range=["#D99A5B", "#D98278"]),
+                    "目標變數:N",
+                    title=None,
+                    scale=alt.Scale(range=["#B25E2E", "#6F8B84"]),
+                    legend=alt.Legend(orient="top"),
                 ),
                 xOffset="目標變數:N",
                 tooltip=["目標變數", "評估指標", alt.Tooltip("分數:Q", format=".4f")],
             )
             .properties(height=340)
         )
-        st.altair_chart(chart, alt="Adopted 與 Long_Stay 最佳模型測試集評估指標對比圖")
+        st.altair_chart(chart, width="stretch", alt="Adopted 與 Long_Stay 最佳模型測試集評估指標對比圖")
 
 # ==========================================
 # View 3: EDA Dashboard
 # ==========================================
 else:
-    st.subheader(":material/query_stats: 收容所入所資料探索與領養/滯留分析")
+    st.subheader("收容所入所資料探索", icon=":material/query_stats:")
+    st.caption("依動物類型篩選資料，檢視領養率、長期滯留率與年齡分佈。")
 
     selected_types = st.pills(
         "篩選動物類型",
@@ -402,11 +362,11 @@ else:
 
     filtered_df = df[df["animal_type"].isin(selected_types)] if selected_types else df
 
-    with st.container(horizontal=True):
-        st.metric("篩選後紀錄筆數", f"{len(filtered_df):,}", border=True)
-        st.metric("整體領養率 (Adopted)", f"{filtered_df['Adopted'].mean():.1%}", border=True)
-        st.metric("整體長期滯留率 (Long_Stay)", f"{filtered_df['Long_Stay'].mean():.1%}", border=True)
-        st.metric("平均入所年齡", f"{filtered_df['age_intake_years'].mean():.2f} 歲", border=True)
+    with st.grid(4):
+        st.metric("篩選後紀錄", f"{len(filtered_df):,}", icon=":material/database:", border=True, height="stretch")
+        st.metric("整體領養率", f"{filtered_df['Adopted'].mean():.1%}", icon=":material/favorite:", border=True, height="stretch")
+        st.metric("整體長期滯留率", f"{filtered_df['Long_Stay'].mean():.1%}", icon=":material/schedule:", border=True, height="stretch")
+        st.metric("平均入所年齡", f"{filtered_df['age_intake_years'].mean():.2f} 歲", icon=":material/cake:", border=True, height="stretch")
 
     c1, c2 = st.columns(2)
     with c1:
@@ -423,17 +383,19 @@ else:
                 .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
                 .encode(
                     x=alt.X("intake_type:N", title="入所類型", sort="-y"),
-                    y=alt.Y("比例:Q", title="比例", axis=alt.Axis(format="%")),
+                    y=alt.Y("比例:Q", title="比例", axis=alt.Axis(format=".0%")),
                     color=alt.Color(
-                        "指標:N", title="目標",
-                        scale=alt.Scale(range=["#D98278", "#887068"]),
+                        "指標:N",
+                        title=None,
+                        scale=alt.Scale(range=["#B25E2E", "#6F8B84"]),
+                        legend=alt.Legend(orient="top"),
                     ),
                     xOffset="指標:N",
                     tooltip=["intake_type", "指標", alt.Tooltip("比例:Q", format=".1%")],
                 )
                 .properties(height=320)
             )
-            st.altair_chart(intake_chart, alt="各入所類型之領養率與長期滯留率長條圖")
+            st.altair_chart(intake_chart, width="stretch", alt="各入所類型之領養率與長期滯留率長條圖")
 
     with c2:
         with st.container(border=True):
@@ -448,23 +410,32 @@ else:
                 alt.Chart(age_summary)
                 .mark_bar(cornerRadiusTopLeft=4, cornerRadiusTopRight=4)
                 .encode(
-                    x=alt.X("age_group:N", title="入所年齡區間", sort=["<=0.5歲", "0.5~1歲", "1~3歲", "3~7歲", ">7歲"]),
-                    y=alt.Y("比例:Q", title="比例", axis=alt.Axis(format="%")),
+                    x=alt.X(
+                        "age_group:N",
+                        title="入所年齡區間",
+                        sort=["<=0.5歲", "0.5~1歲", "1~3歲", "3~7歲", ">7歲"],
+                        axis=alt.Axis(labelAngle=0),
+                    ),
+                    y=alt.Y("比例:Q", title="比例", axis=alt.Axis(format=".0%")),
                     color=alt.Color(
-                        "指標:N", title="目標",
-                        scale=alt.Scale(range=["#D98278", "#887068"]),
+                        "指標:N",
+                        title=None,
+                        scale=alt.Scale(range=["#B25E2E", "#6F8B84"]),
+                        legend=alt.Legend(orient="top"),
                     ),
                     xOffset="指標:N",
                     tooltip=["age_group", "指標", alt.Tooltip("比例:Q", format=".1%")],
                 )
                 .properties(height=320)
             )
-            st.altair_chart(age_chart, alt="各入所年齡區間之領養率與長期滯留率長條圖")
+            st.altair_chart(age_chart, width="stretch", alt="各入所年齡區間之領養率與長期滯留率長條圖")
 
     with st.container(border=True):
-        st.markdown("**資料樣本預覽（前 100 筆）**")
+        st.subheader("資料樣本預覽", icon=":material/table_chart:")
+        st.caption("顯示篩選後前 100 筆紀錄。")
         st.dataframe(
             filtered_df[metadata["features"] + ["Adopted", "Long_Stay"]].head(100),
-            alt="篩選後收容所資料集前 100 筆預覽",
+            hide_index=True,
             width="stretch",
+            alt="篩選後收容所資料集前 100 筆預覽",
         )
