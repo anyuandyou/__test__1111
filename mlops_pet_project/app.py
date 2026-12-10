@@ -16,6 +16,91 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
+
+# ==========================================
+# Theme Accent: Soft Orange
+# Keep Streamlit's original layout and neutral colors; change accent only.
+# The matching .streamlit/config.toml sets Streamlit's native primary color.
+# ==========================================
+st.markdown(
+    """
+    <style>
+    :root {
+        --soft-orange: #D99A5B;
+        --soft-orange-hover: #C98548;
+        --text-color: #2F281D;
+        --soft-orange-light: #F4E3D0;
+    }
+    body,
+    [data-testid="stApp"],
+    [data-testid="stSidebar"],
+    [data-testid="stMarkdown"],
+    [data-testid="stMetric"] {
+        color: #2F281D !important;
+    }
+
+    /* Primary action buttons */
+    button[kind="primary"],
+    [data-testid="stBaseButton-primary"] {
+        background: var(--soft-orange) !important;
+        border-color: var(--soft-orange) !important;
+        color: #FFFFFF !important;
+    }
+    button[kind="primary"]:hover,
+    [data-testid="stBaseButton-primary"]:hover {
+        background: var(--soft-orange-hover) !important;
+        border-color: var(--soft-orange-hover) !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Sliders: filled track, thumb and focus ring */
+    [data-testid="stSlider"] [data-baseweb="slider"] [role="slider"] {
+        background-color: var(--soft-orange) !important;
+        border-color: var(--soft-orange) !important;
+        box-shadow: 0 0 0 0.2rem rgba(217, 154, 91, 0.18) !important;
+    }
+    [data-testid="stSlider"] [data-baseweb="slider"] > div > div > div {
+        background-color: var(--soft-orange) !important;
+    }
+
+    /* Selected segmented navigation and filter pills */
+    [data-testid="stSegmentedControl"] button[aria-pressed="true"],
+    [data-testid="stPills"] button[aria-pressed="true"] {
+        background-color: var(--soft-orange-light) !important;
+        border-color: var(--soft-orange) !important;
+        color: #8A5935 !important;
+    }
+
+    /* Checkbox and radio selected states */
+    [data-testid="stCheckbox"] input:checked,
+    [data-testid="stRadio"] input:checked,
+    [data-baseweb="checkbox"] input:checked,
+    [data-baseweb="radio"] input:checked {
+        accent-color: var(--soft-orange) !important;
+    }
+    [data-baseweb="checkbox"] [aria-checked="true"],
+    [data-baseweb="radio"] [aria-checked="true"] {
+        border-color: var(--soft-orange) !important;
+        background-color: var(--soft-orange) !important;
+    }
+
+    /* Focus borders on text inputs, text areas and select boxes */
+    input:focus, textarea:focus,
+    [data-baseweb="select"]:focus-within,
+    [data-testid="stNumberInput"]:focus-within {
+        border-color: var(--soft-orange) !important;
+        box-shadow: 0 0 0 1px var(--soft-orange) !important;
+    }
+
+    /* Links */
+    a {
+        color: var(--soft-orange-hover) !important;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "Pet_Adoption_Cleaned_Test.csv"
 MODEL_DIR = BASE_DIR / "models"
@@ -290,7 +375,10 @@ elif view == "模型評估與 MLOps 摘要":
             .encode(
                 x=alt.X("評估指標:N", title="評估指標", sort=["ROC_AUC", "PR_AUC", "F1", "Accuracy", "Precision", "Recall"]),
                 y=alt.Y("分數:Q", title="分數", scale=alt.Scale(domain=[0, 1])),
-                color=alt.Color("目標變數:N", title="模型"),
+                color=alt.Color(
+                    "目標變數:N", title="模型",
+                    scale=alt.Scale(range=["#D99A5B", "#D98278"]),
+                ),
                 xOffset="目標變數:N",
                 tooltip=["目標變數", "評估指標", alt.Tooltip("分數:Q", format=".4f")],
             )
@@ -336,7 +424,10 @@ else:
                 .encode(
                     x=alt.X("intake_type:N", title="入所類型", sort="-y"),
                     y=alt.Y("比例:Q", title="比例", axis=alt.Axis(format="%")),
-                    color=alt.Color("指標:N", title="目標"),
+                    color=alt.Color(
+                        "指標:N", title="目標",
+                        scale=alt.Scale(range=["#D98278", "#887068"]),
+                    ),
                     xOffset="指標:N",
                     tooltip=["intake_type", "指標", alt.Tooltip("比例:Q", format=".1%")],
                 )
@@ -359,7 +450,10 @@ else:
                 .encode(
                     x=alt.X("age_group:N", title="入所年齡區間", sort=["<=0.5歲", "0.5~1歲", "1~3歲", "3~7歲", ">7歲"]),
                     y=alt.Y("比例:Q", title="比例", axis=alt.Axis(format="%")),
-                    color=alt.Color("指標:N", title="目標"),
+                    color=alt.Color(
+                        "指標:N", title="目標",
+                        scale=alt.Scale(range=["#D98278", "#887068"]),
+                    ),
                     xOffset="指標:N",
                     tooltip=["age_group", "指標", alt.Tooltip("比例:Q", format=".1%")],
                 )
