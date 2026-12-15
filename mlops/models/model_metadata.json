@@ -1,9 +1,14 @@
 {
-  "created_at": "2026-12-14T11:18:40",
+  "created_at": "2026-12-15T12:58:53",
   "dataset": "Pet_Adoption_Cleaned_Test.csv",
   "n_train": 123349,
   "n_test": 30762,
   "split_strategy": "GroupShuffleSplit(group=animal_id, test_size=0.2)",
+  "cv_strategy": {
+    "model_selection": "GroupKFold(n_splits=3, group=animal_id) ROC-AUC",
+    "hyperparameter_tuning": "GroupKFold(n_splits=3, group=animal_id)",
+    "threshold_optimization": "GroupKFold(n_splits=3, group=animal_id)"
+  },
   "features": [
     "age_intake_years",
     "intake_month",
@@ -20,62 +25,70 @@
     "Days_in_Shelter"
   ],
   "decision_thresholds": {
-    "Adopted": 0.3554104054309051,
-    "Long_Stay": 0.5308519462958445
+    "Adopted": 0.36413725157674315,
+    "Long_Stay": 0.5358733396622546
   },
   "models": {
     "Adopted": {
       "best_model_name": "RandomForest",
-      "cv_best_roc_auc": 0.7011209854043118,
+      "cv_best_roc_auc": 0.774663581868649,
+      "tuning_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "threshold_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "n_cv_splits": 3,
+      "selection_metric": "GroupKFold CV ROC-AUC (train only)",
       "best_params": {
         "n_estimators": 200,
-        "min_samples_leaf": 20,
-        "max_depth": 12
+        "min_samples_leaf": 5,
+        "max_depth": 22
       },
-      "decision_threshold": 0.3554104054309051,
-      "oof_best_f1": 0.7555753680795473,
+      "decision_threshold": 0.36413725157674315,
+      "oof_best_f1": 0.7610251878038004,
       "test_metrics": {
-        "Accuracy": 0.6799297834991223,
-        "Precision": 0.6437012823736484,
-        "Recall": 0.9195402298850575,
-        "F1": 0.7572844253808608,
-        "ROC_AUC": 0.7574400393907234,
-        "PR_AUC": 0.7598530722379628
+        "Accuracy": 0.6937130225603017,
+        "Precision": 0.6585939541771931,
+        "Recall": 0.9051724137931034,
+        "F1": 0.7624426403106248,
+        "ROC_AUC": 0.772644134160394,
+        "PR_AUC": 0.7842148092130491
       },
       "test_metrics_default_threshold": {
-        "Accuracy": 0.699174305961901,
-        "Precision": 0.6980961497553712,
-        "Recall": 0.7858596743295019,
-        "F1": 0.7393826743269123,
-        "ROC_AUC": 0.7574400393907234,
-        "PR_AUC": 0.7598530722379628
+        "Accuracy": 0.7055132956244717,
+        "Precision": 0.7110595770526199,
+        "Recall": 0.7709530651340997,
+        "F1": 0.7397960649145483,
+        "ROC_AUC": 0.772644134160394,
+        "PR_AUC": 0.7842148092130491
       }
     },
     "Long_Stay": {
       "best_model_name": "RandomForest",
-      "cv_best_roc_auc": 0.6615826654111338,
+      "cv_best_roc_auc": 0.7919374331276311,
+      "tuning_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "threshold_cv": "GroupKFold(n_splits=3, group=animal_id)",
+      "n_cv_splits": 3,
+      "selection_metric": "GroupKFold CV ROC-AUC (train only)",
       "best_params": {
-        "n_estimators": 120,
-        "min_samples_leaf": 20,
+        "n_estimators": 200,
+        "min_samples_leaf": 5,
         "max_depth": 22
       },
-      "decision_threshold": 0.5308519462958445,
-      "oof_best_f1": 0.5190684089629889,
+      "decision_threshold": 0.5358733396622546,
+      "oof_best_f1": 0.5273590082964781,
       "test_metrics": {
-        "Accuracy": 0.738703595344906,
-        "Precision": 0.42595541401273884,
-        "Recall": 0.6534351145038167,
-        "F1": 0.5157247861188095,
-        "ROC_AUC": 0.7872191096964094,
-        "PR_AUC": 0.5227736008080512
+        "Accuracy": 0.75866328587218,
+        "Precision": 0.4516699845166998,
+        "Recall": 0.6235114503816794,
+        "F1": 0.5238583889173936,
+        "ROC_AUC": 0.793791681747616,
+        "PR_AUC": 0.5474683979055627
       },
       "test_metrics_default_threshold": {
-        "Accuracy": 0.7198166569143749,
-        "Precision": 0.407658662858163,
-        "Recall": 0.6972519083969466,
-        "F1": 0.5145045907733904,
-        "ROC_AUC": 0.7872191096964094,
-        "PR_AUC": 0.5227736008080512
+        "Accuracy": 0.7378909043625252,
+        "Precision": 0.4267170396202654,
+        "Recall": 0.6725190839694657,
+        "F1": 0.5221359568541457,
+        "ROC_AUC": 0.793791681747616,
+        "PR_AUC": 0.5474683979055627
       }
     }
   }
