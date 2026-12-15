@@ -106,6 +106,12 @@ LONG_STAY_THRESHOLD = float(metadata.get("decision_thresholds", {}).get(
     "Long_Stay", metadata["models"]["Long_Stay"].get("decision_threshold", 0.5)
 ))
 
+CV_INFO = metadata.get("cv_strategy", {})
+CV_SELECTION = CV_INFO.get("model_selection", "GroupKFold（依 animal_id）")
+CV_TUNING = CV_INFO.get("hyperparameter_tuning", "GroupKFold（依 animal_id）")
+CV_THRESHOLD = CV_INFO.get("threshold_optimization", CV_TUNING)
+SPLIT_STRATEGY = metadata.get("split_strategy", "GroupShuffleSplit（依 animal_id）")
+
 # ==========================================
 # Sidebar & Header
 # ==========================================
@@ -114,7 +120,8 @@ with st.sidebar:
     st.badge("模型已載入", icon=":material/check_circle:", color="green")
     st.caption(f"資料集：`{metadata['dataset']}`")
     st.caption(f"訓練集 {metadata['n_train']:,} 筆 ・ 測試集 {metadata['n_test']:,} 筆")
-    st.caption("切分策略：`GroupShuffleSplit`（依 `animal_id`）")
+    st.caption("測試集切分：`GroupShuffleSplit`（依 `animal_id`）")
+    st.caption("CV 調校 / 閾值：`GroupKFold`（依 `animal_id`）")
     st.caption(f"最佳分類閾值：Adopted `{ADOPTED_THRESHOLD:.4f}` ・ Long_Stay `{LONG_STAY_THRESHOLD:.4f}`")
     st.space("small")
     st.markdown(
@@ -134,6 +141,7 @@ st.caption("以動物入所當下的 9 項已知特徵，即時預測是否會�
 with st.container(horizontal=True):
     st.badge("雙模型推論", icon=":material/model_training:", color="primary")
     st.badge("GroupShuffleSplit", icon=":material/splitscreen:", color="gray")
+    st.badge("GroupKFold 調校", icon=":material/splitscreen:", color="gray")
     st.badge("防止資料洩漏", icon=":material/verified_user:", color="green")
 
 view = st.segmented_control(
@@ -271,7 +279,8 @@ elif view == "模型評估與 MLOps 摘要":
     st.subheader("模型評估與 MLOps 摘要", icon=":material/leaderboard:")
     st.caption(
         "以群組切分的獨立測試集，指標採用訓練集 Out-of-Fold 機率最佳化（F1 最大化）之分類閾值計算；"
-        "ROC-AUC 與 PR-AUC 不受閾值影響。"
+        "ROC-AUC 與 PR-AUC 不受閾值影響。模型選擇、超參數調校與閾值最佳化皆使用依 `animal_id` 的 `GroupKFold`，"
+        "與最終測試集評估維持一致的群組隔離。"
     )
 
     adopted_info = metadata["models"]["Adopted"]
@@ -296,7 +305,7 @@ elif view == "模型評估與 MLOps 摘要":
             if default_f1 is not None:
                 threshold_caption += f" | 預設 0.5 之 F1: `{default_f1:.4f}`"
             st.caption(threshold_caption)
-            st.caption(f"3-Fold CV ROC-AUC: `{adopted_info['cv_best_roc_auc']:.4f}`")
+            st.caption(f"CV ROC-AUC（{adopted_info.get('tuning_cv', CV_TUNING)}）: `{adopted_info['cv_best_roc_auc']:.4f}`")
             st.caption("最佳參數")
             st.dataframe(
                 pd.DataFrame(
@@ -324,7 +333,7 @@ elif view == "模型評估與 MLOps 摘要":
             if default_f1 is not None:
                 threshold_caption += f" | 預設 0.5 之 F1: `{default_f1:.4f}`"
             st.caption(threshold_caption)
-            st.caption(f"3-Fold CV ROC-AUC: `{long_stay_info['cv_best_roc_auc']:.4f}`")
+            st.caption(f"CV ROC-AUC（{long_stay_info.get('tuning_cv', CV_TUNING)}）: `{long_stay_info['cv_best_roc_auc']:.4f}`")
             st.caption("最佳參數")
             st.dataframe(
                 pd.DataFrame(
@@ -333,6 +342,37 @@ elif view == "模型評估與 MLOps 摘要":
                 hide_index=True,
                 width="stretch",
             )
+
+    with st.container(border=True):
+        st.subheader("群組隔離與交叉驗證策略", icon=":material/splitscreen:")
+        cv_rows = [
+            {
+                "階段": "測試集切分",
+                "策略": SPLIT_STRATEGY,
+                "說明": "同一 animal_id 只會出現在訓練集或測試集其中一邊",
+            },
+            {
+                "階段": "模型家族選擇",
+                "策略": CV_SELECTION,
+                "說明": "僅使用訓練集 CV ROC-AUC，不以測試集挑模型",
+            },
+            {
+                "階段": "超參數調校",
+                "策略": CV_TUNING,
+                "說明": "RandomizedSearchCV 使用 GroupKFold，訓練/驗證群組不重疊",
+            },
+            {
+                "階段": "分類閾值最佳化",
+                "策略": CV_THRESHOLD,
+                "說明": "以訓練集 Out-of-Fold 機率最大化 F1，再套用至測試集",
+            },
+        ]
+        st.dataframe(
+            pd.DataFrame(cv_rows),
+            hide_index=True,
+            width="stretch",
+            alt="群組隔離與交叉驗證策略",
+        )
 
     # Metrics comparison chart
     metric_rows = []
