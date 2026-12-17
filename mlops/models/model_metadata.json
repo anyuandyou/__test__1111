@@ -1,5 +1,5 @@
 {
-  "created_at": "2026-12-15T12:58:53",
+  "created_at": "2026-12-17T09:07:26",
   "dataset": "Pet_Adoption_Cleaned_Test.csv",
   "n_train": 123349,
   "n_test": 30762,
@@ -7,7 +7,7 @@
   "cv_strategy": {
     "model_selection": "GroupKFold(n_splits=3, group=animal_id) ROC-AUC",
     "hyperparameter_tuning": "GroupKFold(n_splits=3, group=animal_id)",
-    "threshold_optimization": "GroupKFold(n_splits=3, group=animal_id)"
+    "threshold_optimization": "Adopted: 固定預設 0.5（原始資料無明顯類別不平衡）；Long_Stay: GroupKFold(n_splits=3, group=animal_id) OOF F1 最大且閾值介於 0.4–0.6"
   },
   "features": [
     "age_intake_years",
@@ -25,8 +25,14 @@
     "Days_in_Shelter"
   ],
   "decision_thresholds": {
-    "Adopted": 0.36413725157674315,
-    "Long_Stay": 0.5358733396622546
+    "Adopted": 0.5,
+    "Long_Stay": 0.5358733396622547
+  },
+  "threshold_search_range": {
+    "Long_Stay": [
+      0.4,
+      0.6
+    ]
   },
   "models": {
     "Adopted": {
@@ -41,13 +47,16 @@
         "min_samples_leaf": 5,
         "max_depth": 22
       },
-      "decision_threshold": 0.36413725157674315,
-      "oof_best_f1": 0.7610251878038004,
+      "decision_threshold": 0.5,
+      "threshold_method": "fixed_default_0.5",
+      "threshold_rationale": "原始資料 Adopted 正樣本率約 54%，無明顯類別不平衡問題，直接採用預設分類閾值 0.5",
+      "threshold_search_range": null,
+      "oof_best_f1": 0.7366152466497436,
       "test_metrics": {
-        "Accuracy": 0.6937130225603017,
-        "Precision": 0.6585939541771931,
-        "Recall": 0.9051724137931034,
-        "F1": 0.7624426403106248,
+        "Accuracy": 0.7055132956244717,
+        "Precision": 0.7110595770526199,
+        "Recall": 0.7709530651340997,
+        "F1": 0.7397960649145483,
         "ROC_AUC": 0.772644134160394,
         "PR_AUC": 0.7842148092130491
       },
@@ -72,7 +81,13 @@
         "min_samples_leaf": 5,
         "max_depth": 22
       },
-      "decision_threshold": 0.5358733396622546,
+      "decision_threshold": 0.5358733396622547,
+      "threshold_method": "oof_f1_max_in_range",
+      "threshold_rationale": "以訓練集 GroupKFold OOF 機率在 [0.4, 0.6] 區間內尋找 F1 最大的分類閾值",
+      "threshold_search_range": [
+        0.4,
+        0.6
+      ],
       "oof_best_f1": 0.5273590082964781,
       "test_metrics": {
         "Accuracy": 0.75866328587218,

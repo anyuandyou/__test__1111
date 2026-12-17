@@ -112,6 +112,12 @@ CV_TUNING = CV_INFO.get("hyperparameter_tuning", "GroupKFold（依 animal_id）"
 CV_THRESHOLD = CV_INFO.get("threshold_optimization", CV_TUNING)
 SPLIT_STRATEGY = metadata.get("split_strategy", "GroupShuffleSplit（依 animal_id）")
 
+
+def threshold_method_label(info: dict) -> str:
+    if info.get("threshold_method") == "fixed_default_0.5":
+        return "預設 0.5，類別接近平衡"
+    return "OOF F1 最佳化（0.4–0.6）"
+
 # ==========================================
 # Sidebar & Header
 # ==========================================
@@ -121,8 +127,11 @@ with st.sidebar:
     st.caption(f"資料集：`{metadata['dataset']}`")
     st.caption(f"訓練集 {metadata['n_train']:,} 筆 ・ 測試集 {metadata['n_test']:,} 筆")
     st.caption("測試集切分：`GroupShuffleSplit`（依 `animal_id`）")
-    st.caption("CV 調校 / 閾值：`GroupKFold`（依 `animal_id`）")
-    st.caption(f"最佳分類閾值：Adopted `{ADOPTED_THRESHOLD:.4f}` ・ Long_Stay `{LONG_STAY_THRESHOLD:.4f}`")
+    st.caption("CV 調校 / Long_Stay 閾值搜尋：`GroupKFold`（依 `animal_id`）")
+    st.caption(
+        f"分類閾值：Adopted `{ADOPTED_THRESHOLD:.4f}`（{threshold_method_label(metadata['models']['Adopted'])}）"
+        f" ・ Long_Stay `{LONG_STAY_THRESHOLD:.4f}`（{threshold_method_label(metadata['models']['Long_Stay'])}）"
+    )
     st.space("small")
     st.markdown(
         f":orange-badge[:material/favorite: Adopted · {metadata['models']['Adopted']['best_model_name']}] "
@@ -204,7 +213,7 @@ if view == "即時入所預測":
             with st.container(border=True, height="stretch"):
                 st.metric("被領養機率 (Adopted)", f"{adopted_prob:.1%}", icon=":material/favorite:")
                 st.caption(f"使用模型：{metadata['models']['Adopted']['best_model_name']}")
-                st.caption(f"分類閾值（F1 最佳化）：`{ADOPTED_THRESHOLD:.4f}`")
+                st.caption(f"分類閾值（{threshold_method_label(metadata['models']['Adopted'])}）：`{ADOPTED_THRESHOLD:.4f}`")
                 st.progress(adopted_prob)
                 render_prediction_badge(adopted_prob, ADOPTED_THRESHOLD, "高機率被領養", "領養機率偏低", high_is_good=True)
 
@@ -212,7 +221,7 @@ if view == "即時入所預測":
             with st.container(border=True, height="stretch"):
                 st.metric("長期滯留風險 (Long_Stay)", f"{long_stay_prob:.1%}", icon=":material/schedule:")
                 st.caption(f"使用模型：{metadata['models']['Long_Stay']['best_model_name']}")
-                st.caption(f"分類閾值（F1 最佳化）：`{LONG_STAY_THRESHOLD:.4f}`")
+                st.caption(f"分類閾值（{threshold_method_label(metadata['models']['Long_Stay'])}）：`{LONG_STAY_THRESHOLD:.4f}`")
                 st.progress(long_stay_prob)
                 render_prediction_badge(long_stay_prob, LONG_STAY_THRESHOLD, "高長期滯留風險", "一般滯留風險", high_is_good=False)
 
@@ -229,7 +238,7 @@ if view == "即時入所預測":
 
     st.subheader("批次 CSV 離線推論", icon=":material/upload_file:")
     with st.container(border=True):
-        st.caption("上傳包含 9 個入所特徵欄位的 CSV 檔案，系統將批次產出領養與長期滯留預測結果（標籤採用 F1 最佳化分類閾值）。")
+        st.caption("上傳包含 9 個入所特徵欄位的 CSV 檔案，系統將批次產出領養與長期滯留預測結果（Adopted 採用預設分類閾值 0.5；Long_Stay 採用 OOF F1 最佳化分類閾值）。")
         st.caption("必要欄位：" + "、".join(f"`{col}`" for col in metadata["features"]))
         uploaded_file = st.file_uploader("選擇 CSV 檔案", type=["csv"], key="batch_csv")
         if uploaded_file is not None:
@@ -278,9 +287,10 @@ if view == "即時入所預測":
 elif view == "模型評估與 MLOps 摘要":
     st.subheader("模型評估與 MLOps 摘要", icon=":material/leaderboard:")
     st.caption(
-        "以群組切分的獨立測試集，指標採用訓練集 Out-of-Fold 機率最佳化（F1 最大化）之分類閾值計算；"
-        "ROC-AUC 與 PR-AUC 不受閾值影響。模型選擇、超參數調校與閾值最佳化皆使用依 `animal_id` 的 `GroupKFold`，"
-        "與最終測試集評估維持一致的群組隔離。"
+        "以群組切分的獨立測試集，指標採用各目標設定之分類閾值計算：`Adopted` 因原始資料正樣本率約 54%、"
+        "無明顯類別不平衡問題，直接採用預設閾值 `0.5`；`Long_Stay` 以訓練集 Out-of-Fold 機率在 `[0.4, 0.6]` "
+        "區間內最大化 F1 決定分類閾值。ROC-AUC 與 PR-AUC 不受閾值影響。模型選擇、超參數調校與 `Long_Stay` "
+        "閾值搜尋皆使用依 `animal_id` 的 `GroupKFold`，與最終測試集評估維持一致的群組隔離。"
     )
 
     adopted_info = metadata["models"]["Adopted"]
@@ -300,10 +310,16 @@ elif view == "模型評估與 MLOps 摘要":
             r2[0].metric("Accuracy", f"{adopted_info['test_metrics']['Accuracy']:.4f}")
             r2[1].metric("Precision", f"{adopted_info['test_metrics']['Precision']:.4f}")
             r2[2].metric("Recall", f"{adopted_info['test_metrics']['Recall']:.4f}")
-            default_f1 = adopted_info.get("test_metrics_default_threshold", {}).get("F1")
-            threshold_caption = f"最佳分類閾值（F1 最大化）: `{adopted_info.get('decision_threshold', ADOPTED_THRESHOLD):.4f}`"
-            if default_f1 is not None:
-                threshold_caption += f" | 預設 0.5 之 F1: `{default_f1:.4f}`"
+            threshold_caption = (
+                f"分類閾值（{threshold_method_label(adopted_info)}）: "
+                f"`{adopted_info.get('decision_threshold', ADOPTED_THRESHOLD):.4f}`"
+            )
+            if adopted_info.get("threshold_method") == "fixed_default_0.5":
+                threshold_caption += " | 原始資料正樣本率約 54%，無明顯類別不平衡問題，故採預設 0.5"
+            else:
+                default_f1 = adopted_info.get("test_metrics_default_threshold", {}).get("F1")
+                if default_f1 is not None:
+                    threshold_caption += f" | 預設 0.5 之 F1: `{default_f1:.4f}`"
             st.caption(threshold_caption)
             st.caption(f"CV ROC-AUC（{adopted_info.get('tuning_cv', CV_TUNING)}）: `{adopted_info['cv_best_roc_auc']:.4f}`")
             st.caption("最佳參數")
@@ -329,7 +345,10 @@ elif view == "模型評估與 MLOps 摘要":
             r2[1].metric("Precision", f"{long_stay_info['test_metrics']['Precision']:.4f}")
             r2[2].metric("Recall", f"{long_stay_info['test_metrics']['Recall']:.4f}")
             default_f1 = long_stay_info.get("test_metrics_default_threshold", {}).get("F1")
-            threshold_caption = f"最佳分類閾值（F1 最大化）: `{long_stay_info.get('decision_threshold', LONG_STAY_THRESHOLD):.4f}`"
+            threshold_caption = (
+                f"分類閾值（{threshold_method_label(long_stay_info)}）: "
+                f"`{long_stay_info.get('decision_threshold', LONG_STAY_THRESHOLD):.4f}`"
+            )
             if default_f1 is not None:
                 threshold_caption += f" | 預設 0.5 之 F1: `{default_f1:.4f}`"
             st.caption(threshold_caption)
@@ -362,9 +381,9 @@ elif view == "模型評估與 MLOps 摘要":
                 "說明": "RandomizedSearchCV 使用 GroupKFold，訓練/驗證群組不重疊",
             },
             {
-                "階段": "分類閾值最佳化",
+                "階段": "分類閾值設定",
                 "策略": CV_THRESHOLD,
-                "說明": "以訓練集 Out-of-Fold 機率最大化 F1，再套用至測試集",
+                "說明": "Adopted 採預設 0.5（正樣本率約 54%，無明顯類別不平衡）；Long_Stay 以訓練集 OOF 機率在 [0.4, 0.6] 內最大化 F1，再套用至測試集",
             },
         ]
         st.dataframe(
