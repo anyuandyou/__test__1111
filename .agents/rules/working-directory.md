@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: "SDD 開發流程與 Supervisor / OpenCode 協作規範"
+description: 指定目前工作目錄
 ---
 
-目前的工作目錄是 `2026_12_17`。
+目前的工作目錄是 `2026_12_21`。
